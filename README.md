@@ -4,6 +4,8 @@
 
 Preview a Liquid storefront theme on your own machine with one command, against a sample store or your own products.
 
+![Demo, about 30 seconds: a theme's templates/index.json open in VS Code with the OpenSale preview beside it showing the storefront from the sample store; the hero heading setting is changed to "Handmade for slow mornings", and on save the preview reloads with the new heading; a typo in a section type is saved, the Problems panel lists it on line 23, and fixing it clears the problem](https://raw.githubusercontent.com/loperdev/opensale-docs/main/media/demo.gif)
+
 ## Quick start
 
 1. Install [Node.js](https://nodejs.org) 22.2 or newer.
@@ -53,7 +55,7 @@ What is not there: checkout, customer accounts with a real customer system behin
 - [Languages, countries and currency](docs/localisation.md)
 - [Embedding the engine](docs/embedding.md): building another program on OpenSale
 
-A VS Code extension that previews the theme beside your code is coming soon.
+The [VS Code extension](https://marketplace.visualstudio.com/items?itemName=opensale.opensale) previews the theme beside your code and shows theme problems in the Problems panel: search for "OpenSale" in VS Code's Extensions view.
 
 ## Your themes
 
