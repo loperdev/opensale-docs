@@ -1,0 +1,85 @@
+# OpenSale
+
+> This repository holds the documentation for the `opensale` package and its issue tracker. Report a theme that renders wrong or a bug under [Issues](https://github.com/loperdev/opensale-docs/issues), and ask questions in [Discussions](https://github.com/loperdev/opensale-docs/discussions). The package's source code is not public yet.
+
+Preview a Liquid storefront theme on your own machine with one command, against a sample store or your own products.
+
+## Quick start
+
+1. Install [Node.js](https://nodejs.org) 22.2 or newer.
+2. In a terminal, run:
+
+   ```sh
+   npx opensale dev ./my-theme
+   ```
+
+3. Open http://127.0.0.1:9292. Edit any file in the theme and the browser reloads.
+
+No account, no network and no build step. `./my-theme` is any folder in the common Liquid theme layout (`layout/`, `templates/`, `sections/`, `snippets/`, `blocks/`, `config/`, `locales/`, `assets/`). Without a theme of your own, try one of the bundled ones: see [Getting started](docs/getting-started.md#try-a-bundled-theme).
+
+## What you get
+
+- **Live reload.** Save a theme file or a store file and the page refreshes.
+- **A sample store.** A small homewares shop with 9 products, 3 collections, pages, a blog, a gift card and a sample customer with four orders, used when you name no store. Every page type renders: home, product, collection, search, cart, pages, blog, article, gift card, password and 404.
+- **A big test catalogue.** `opensale demo` writes a generated store of any size up to 5,000 products, with options, up to 30 variants, sale prices, stock from sold out to plenty, vendors, types, tags and dates, so pagination, filters and sorting have something to work on. The same seed writes the same store.
+- **Account pages, signed in.** Sample customers sign in at `/account/login` with any password, or `--customer <email>` shows every page signed in, so the account, order and address templates render with real-looking orders.
+- **Your own products.** `opensale import` turns a product export CSV into a store folder.
+- **Theme check.** `opensale check` lists what the engine cannot run, file by file, with one line on what to do. `--json` gives the same for editors and CI.
+- **Image resizing.** `image_url` and the other image filters get real resized pictures, in WebP or AVIF where the browser takes them.
+- **The endpoints theme scripts call.** Cart, product JSON, predictive search, recommendations and section rendering all answer.
+
+```sh
+npx opensale dev ./my-theme --store ./my-store    # your theme, your products
+npx opensale check ./my-theme                     # what the engine cannot run
+npx opensale import products.csv --out ./my-store --currency GBP
+npx opensale demo --out ./demo-store --products 300 # a big generated store to test with
+npx opensale dev ./my-theme --customer robin@example.com   # every page signed in as the sample customer
+```
+
+## Compatibility
+
+OpenSale was tested against the 24 free themes from the largest Liquid theme store, plus a local copy of one of them. Every template of all 25 rendered: 627 pages and 4,758 renders with 0 Liquid errors. Every theme passed all 10 content checks, which ask whether a page shows what it is for (the product page shows the product with a form that buys it, the collection page lists its products, no page prints Liquid as text, and so on).
+
+What is not there: checkout, customer accounts with a real customer system behind them (sample customers are for previewing), and apps. Some theme features rely on these. [docs/compatibility.md](docs/compatibility.md) has the method, the results and the known gaps. The raw results are in [compat/themes.md](compat/themes.md) and coverage of the theme format in [compat/COMPATIBILITY.md](compat/COMPATIBILITY.md).
+
+## Documentation
+
+- [Getting started](docs/getting-started.md): install, first preview, your own products, checking a theme
+- [Troubleshooting](docs/troubleshooting.md): a theme looks wrong, a page 404s, images, ports, live reload, proxies
+- [Compatibility](docs/compatibility.md): how it is measured, results and known gaps
+- [Command line](docs/cli.md): every command and option
+- [Themes](docs/themes.md): how pages are rendered, search and filters, images, the theme check and limits
+- [The store folder](docs/store.md): the `store.json` format
+- [Languages, countries and currency](docs/localisation.md)
+- [Embedding the engine](docs/embedding.md): building another program on OpenSale
+
+A VS Code extension that previews the theme beside your code is coming soon.
+
+## Your themes
+
+OpenSale downloads no theme. You bring your theme, and you are responsible for having the right to use it this way: read the licence that came with it. Some commercial themes check a licence and switch features off elsewhere; OpenSale does nothing to defeat that.
+
+## Use it as a library
+
+```ts
+import { startServer, checkTheme } from 'opensale'
+
+const dev = await startServer({ theme: './my-theme', store: './my-store', port: 0, quiet: true })
+const html = await (await fetch(dev.url + '/products/stoneware-mug')).text()
+await dev.close()
+
+const { issues } = checkTheme('./my-theme')
+```
+
+See [docs/embedding.md](docs/embedding.md) for the server's hooks and the other entry points.
+
+## Licence
+
+OpenSale is released under the [Functional Source License, Version 1.1, MIT Future License](LICENSE) (FSL-1.1-MIT). Copyright Fyltre Ltd. In plain words:
+
+- You may use it, change it, and use it in paid work for your clients, for free.
+- You may not use it to build a product or service that competes with OpenSale.
+- Each release becomes available under the MIT licence two years after it is published.
+
+The [LICENSE](LICENSE) file is the binding text. Third-party packages keep their own licences: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The optional image resizer, sharp, installs libvips under the LGPL-3.0; its licence texts are in [licenses/](licenses).
+

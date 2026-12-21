@@ -1,0 +1,52 @@
+name: Bug
+description: Something in OpenSale is broken, other than a theme rendering differently.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands you ran. A small theme or `store.json` that shows the problem helps most.
+      placeholder: |
+        1. npx opensale dev ./my-theme --port 9300
+        2. Open http://127.0.0.1:9300/cart
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Terminal output
+      description: What OpenSale printed, including any lines starting with `!`.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: OpenSale version
+      description: "The output of `npx opensale --version`."
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and Node.js version
+      placeholder: Windows 11, Node.js 22.12.0
+    validations:
+      required: true
+  - type: dropdown
+    id: sharp
+    attributes:
+      label: Is image resizing involved?
+      description: If so, say whether the terminal printed "Pictures are sent at their original size".
+      options:
+        - "No"
+        - "Yes"

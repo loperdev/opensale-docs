@@ -1,0 +1,67 @@
+name: Theme renders wrong
+description: A theme looks or behaves differently in OpenSale from where it was built.
+title: "[theme] "
+labels: ["theme"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not attach theme files unless the theme's licence lets you share them: its name and version are usually enough.
+        Before you start, run `npx opensale check ./your-theme` and look at the terminal for lines starting with `!`. [Troubleshooting](https://github.com/loperdev/opensale-docs/blob/main/docs/troubleshooting.md#my-theme-looks-wrong) covers common causes.
+  - type: input
+    id: theme
+    attributes:
+      label: Theme name and version
+      description: Most themes record these in `config/settings_schema.json`, under `theme_info`.
+      placeholder: Example Theme 2.4.0
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The path of the page that looks wrong.
+      placeholder: /products/stoneware-mug
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: How the page looks or behaves where the theme was built. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: seen
+    attributes:
+      label: What you saw
+      description: How it looks or behaves in OpenSale. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of `opensale check --json`
+      description: Run `npx opensale check ./your-theme --json` and paste the output.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Terminal and browser console
+      description: Any lines starting with `!` under the page's request, and any errors in the browser console.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: OpenSale version
+      description: "The output of `npx opensale --version`."
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and Node.js version
+      placeholder: macOS 15, Node.js 22.12.0
