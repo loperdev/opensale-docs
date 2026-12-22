@@ -2,6 +2,8 @@
 
 `opensale dev --store <dir>` reads a folder holding `store.json` (the catalogue) and `files/` (pictures and other files, served at `/files/<name>`). `opensale import` writes `store.json` from a product export CSV. The server reloads the store when anything in the folder changes.
 
+The bundled sample store in `examples/store` uses AI-generated product photographs; they were generated with Higgsfield and show no real products, brands or people.
+
 ## `store.json`
 
 Its shape is `StoreInput` in `src/store/store.ts`. Every top-level key is optional.

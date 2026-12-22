@@ -73,10 +73,10 @@ Save any file in the theme and the browser reloads. Stop the server with Ctrl+C.
 OpenSale ships three themes written for it. After `npm install --save-dev opensale`:
 
 ```sh
-npx opensale dev node_modules/opensale/examples/themes/atelier
+npx opensale dev node_modules/opensale/examples/themes/maren
 ```
 
-- `examples/themes/atelier`: a full theme with filters, quick view, a cart drawer, a wishlist and over forty sections.
+- `examples/themes/maren`: a full theme with filters, quick view, a cart drawer, a wishlist and over forty sections.
 - `examples/themes/maison`: the same sections in a lighter look.
 - `examples/theme` (Harbor): a small theme that shows the basics.
 

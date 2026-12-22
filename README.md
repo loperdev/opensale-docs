@@ -83,5 +83,5 @@ OpenSale is released under the [Functional Source License, Version 1.1, MIT Futu
 - You may not use it to build a product or service that competes with OpenSale.
 - Each release becomes available under the MIT licence two years after it is published.
 
-The [LICENSE](LICENSE) file is the binding text. Third-party packages keep their own licences: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The optional image resizer, sharp, installs libvips under the LGPL-3.0; its licence texts are in [licenses/](licenses).
+The bundled sample themes (Maren and Maison) are different: they are MIT licensed, so you can use them freely as a starting point for your own or your clients' themes. Each has its own LICENSE file. The [LICENSE](LICENSE) file is the binding text. Third-party packages keep their own licences: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The optional image resizer, sharp, installs libvips under the LGPL-3.0; its licence texts are in [licenses/](licenses).
 

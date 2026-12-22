@@ -62,7 +62,7 @@ The one console error is on one theme's home page, which places two sections tha
 
 The gift card page of each theme in the 16.x family loads `vendor/qrcode.js` and draws the card's QR code with it. OpenSale answers that address with a QR code encoder of its own ([themes.md](themes.md#what-is-and-is-not-supported)), so the code is drawn; until it did, those 15 pages each logged `QRCode is not defined`.
 
-The sweep's `atelier` row is the store's free theme of that name, not the Atelier theme bundled with OpenSale.
+The sweep's `atelier` row is the store's free theme of that name. It is not a theme bundled with OpenSale; the bundled themes are Harbor, Maren and Maison.
 
 ## Known gaps
 

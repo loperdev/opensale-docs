@@ -32,10 +32,10 @@ Serves one theme folder with a sample or real catalogue. No checkout and no real
 | `--trust-proxy` | off | Believe the `X-Forwarded-Proto` header of the proxy in front. When it says `https`, full addresses in pages (the canonical link, `shop.url`, language alternates, gift card links) start with `https://` and the cart cookie is `Secure`. Without it the header is ignored, from anyone. Use it only when every request comes through that proxy. See [Running behind a proxy](troubleshooting.md#running-behind-a-proxy). |
 
 ```
-$ opensale dev examples/themes/atelier --store examples/store
+$ opensale dev examples/themes/maren --store examples/store
 
   OpenSale  http://127.0.0.1:9292
-  theme     /path/to/examples/themes/atelier
+  theme     /path/to/examples/themes/maren
   store     /path/to/examples/store
 ```
 
@@ -58,7 +58,7 @@ opensale check [theme-dir] [--json]
 Parses every Liquid file, schema and JSON template in a theme and lists what the engine cannot run: unknown tags and filters, syntax errors, JSON that does not parse, sections, section groups and snippets that are used but missing, a missing `layout/theme.liquid`, top-level objects the engine does not provide, and app blocks and app embeds. Each issue is followed by a `what to do:` line. Exits with status 0 when there are no issues and 1 when there are. It reports the first parse problem in each file. [themes.md](themes.md#theme-check) has the details and the limits.
 
 ```
-$ opensale check examples/themes/atelier
+$ opensale check examples/themes/maren
 
 119 files checked, 0 issues
 ```
@@ -151,7 +151,7 @@ The text is plain, generic shop copy. Vendor names are made up.
 
 | Command | |
 |---|---|
-| `npm run dev` | `dev` with the Atelier theme and the sample store, straight from the TypeScript source. |
+| `npm run dev` | `dev` with the Maren theme and the sample store, straight from the TypeScript source. |
 | `npm run build` | Compile `src/` to `dist/`. |
 | `npm test` | Run the test suite. |
 | `npm run typecheck` | Type-check without writing files. |

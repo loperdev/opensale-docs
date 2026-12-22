@@ -73,7 +73,7 @@ What the sample data approximates:
 
 Values of one filter are alternatives; different filters must all hold, and the variant filters (availability, price, options) must hold on the same variant. A value's `count` is how many products would be listed if it were chosen as well, given every other filter already chosen. A grouped value has the group's name as its `value` and `label`. When any group of a filter has a colour, the filter's `presentation` is `swatch` and each such value has `swatch.color`, a colour object that prints as `#rrggbb` and has `.red`, `.green`, `.blue` and `.rgb`; `swatch.image` is always `nil`. Each value also has `url_to_add` and `url_to_remove`, and each filter `url_to_remove`, which keep the other parameters and go back to the first page.
 
-What is not done: filters on variant custom fields (`filter.v.m.*`), yes/no fields as a `boolean` filter, swatch images, synonyms that work one way only or per language, rules for words other than the exact search, suggested searches in `predictive_search.resources.queries` (always empty), and stemming for any language but English. Harbor does not draw filters; Atelier does. The index lives in the server's memory and is built again, on the first search after, whenever the catalogue changes.
+What is not done: filters on variant custom fields (`filter.v.m.*`), yes/no fields as a `boolean` filter, swatch images, synonyms that work one way only or per language, rules for words other than the exact search, suggested searches in `predictive_search.resources.queries` (always empty), and stemming for any language but English. Harbor does not draw filters; Maren does. The index lives in the server's memory and is built again, on the first search after, whenever the catalogue changes.
 
 ## What is and is not supported
 
@@ -271,19 +271,19 @@ Themes are never committed: they stay in the cache, and `.gitignore` keeps theme
 
 ## The Maison theme
 
-`examples/themes/maison` is a third theme with the same sections, settings and templates as Atelier, in a lighter look: thin uppercase headings with serif accent words, pill buttons, a see-through header over a full-width hero, a mosaic of collection tiles and a two-across product gallery. A shop can move between the two without losing a section type, apart from the three Atelier renamed (`collection-cards`, `page-cards`, `title-banner` are `collection-carousel`, `page-carousel`, `page-banner` here) and the colour scheme names.
+`examples/themes/maison` is a third theme with the same sections, settings and templates as Maren, in a lighter look: thin uppercase headings with serif accent words, pill buttons, a see-through header over a full-width hero, a mosaic of collection tiles and a two-across product gallery. A shop can move between the two without losing a section type, apart from the three Maren renamed (`collection-cards`, `page-cards`, `title-banner` are `collection-carousel`, `page-carousel`, `page-banner` here) and the colour scheme names.
 
 ```sh
 opensale dev examples/themes/maison --store examples/store
 ```
 
-## The Atelier theme
+## The Maren theme
 
-`examples/themes/atelier` is a larger theme that ships with OpenSale under its licence. It is written from scratch for this engine: plain CSS, one small script, no build step and no requests to other sites.
+`examples/themes/maren` is a larger theme that ships with OpenSale under its licence. It is written from scratch for this engine: plain CSS, one small script, no build step and no requests to other sites.
 
 ```sh
-opensale dev examples/themes/atelier --store examples/store
-opensale check examples/themes/atelier
+opensale dev examples/themes/maren --store examples/store
+opensale check examples/themes/maren
 ```
 
 What it looks like: a workshop catalogue. Serif headings in sentence case beside a plain sans for everything else, warm paper with a deep pine green and one clay accent, soft-cornered buttons, pictures on a quiet mat with a caption under them, and hairlines instead of shadows.
@@ -311,6 +311,6 @@ What is in it:
 
 Theme settings cover six colour schemes, fonts and heading style, page width and spacing, corner shapes, product cards, badges, swatches, the wishlist, the cart, search and motion.
 
-It is built to be quick: one stylesheet under 60 KB and one deferred script of about 35 KB before compression, every picture with its size and a `srcset`, only the first hero picture loaded eagerly, and script for a section running only where that section is on the page. `test/atelier-theme.test.ts` holds it to those sizes and renders every template.
+It is built to be quick: one stylesheet under 60 KB and one deferred script of about 35 KB before compression, every picture with its size and a `srcset`, only the first hero picture loaded eagerly, and script for a section running only where that section is on the page. `test/maren-theme.test.ts` holds it to those sizes and renders every template.
 
 What it does not do, because the engine does not offer it yet: ways to pay are not listed for themes, so the footer shows no payment icons; unit prices are never set.
