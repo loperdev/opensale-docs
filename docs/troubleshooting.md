@@ -2,6 +2,10 @@
 
 Each section names a symptom, what causes it, and what to do. If none fits, [open an issue](#reporting-a-problem).
 
+## "No theme found"
+
+`opensale dev` needs a theme folder: one with `layout/theme.liquid` in it. Run it with the folder's path, for example `npx opensale dev ./my-theme`. If the folder you named holds theme folders, the message lists them. To try OpenSale without a theme of your own, run it on the bundled sample theme it suggests.
+
 ## My theme looks wrong
 
 Start with the two places OpenSale reports problems:
