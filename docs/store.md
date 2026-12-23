@@ -1,6 +1,8 @@
 # The store folder
 
-`opensale dev --store <dir>` reads a folder holding `store.json` (the catalogue) and `files/` (pictures and other files, served at `/files/<name>`). `opensale import` writes `store.json` from a product export CSV. The server reloads the store when anything in the folder changes.
+`opensale dev --store <dir>` reads a folder holding `store.json` (the catalogue) and `files/` (pictures and other files, served at `/files/<name>`). `opensale init <theme-dir>` writes an editable copy of the sample store into `<theme-dir>/store/`, which `dev` then finds by itself; `opensale import` writes `store.json` from a product export CSV. The server reloads the store when anything in the folder changes.
+
+`opensale validate --store <dir>` checks `store.json` against this page and explains each mistake by its JSON path, with the field name you probably meant for one it does not know ([cli.md](cli.md#validate)). `dev` prints the same when it starts.
 
 The bundled sample store in `examples/store` uses AI-generated product photographs; they were generated with Higgsfield and show no real products, brands or people.
 
@@ -45,7 +47,7 @@ Rules that apply throughout:
 - **Money is an integer in the currency's smallest unit.** `1800` is £18.00.
 - **Handles** are the URL names (`/products/<handle>`). When left out they are made from the title.
 - **Ids** are generated from the handle when left out, so they stay the same between runs.
-- **Images** are either a file name inside `files/`, an absolute `http(s)` address, or a path starting with `/`. Each can be a plain string or `{ "src", "alt", "width", "height" }`. Width and height are read from the file unless given, and are 1000 for a file whose size cannot be read.
+- **Images** are either a file name inside `files/`, an absolute `http(s)` address, or a path starting with `/`. Each can be a plain string or `{ "src", "alt", "width", "height" }`. Width and height are read from the file unless given, and are 1000 for a file whose size cannot be read. A file name that is not in `files/` shows a placeholder picture in `opensale dev` ([cli.md](cli.md#pictures-the-store-does-not-have)), so a catalogue can be written before its pictures exist.
 
 ## `shop`
 
@@ -208,7 +210,7 @@ Issued gift cards. Each is shown by the theme's `templates/gift_card.liquid` at 
 
 ## `customers`
 
-Sample customers, so the account pages (`/account`, `/account/orders/<id>`, `/account/addresses`) can be previewed signed in. `opensale dev` lets them sign in with any password ([cli.md](cli.md#previewing-account-pages)). They are not accounts: nothing a form posts is kept.
+Sample customers, so the account pages (`/account`, `/account/orders/<id>`, `/account/addresses`) can be previewed signed in. `opensale dev` lets them sign in with any password, lists them to pick from at `/__opensale/customers`, and lets a test choose one with `PUT /__opensale/session` ([cli.md](cli.md#previewing-account-pages), [testing.md](testing.md)). They are not accounts: nothing a form posts is kept.
 
 ```jsonc
 "customers": [

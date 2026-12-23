@@ -190,13 +190,14 @@ Products have 0 to 3 options (size, colour, material) and up to 30 variants, sal
 
 The account, order and address templates (`templates/customers/*`) need someone signed in. The sample store has a sample customer, `robin@example.com`, with two addresses and four orders: one delivered with tracking, one partly refunded, one cancelled and one awaiting payment. A demo store has `alex@example.com`.
 
-Open `/account/login`, enter the customer's email and any password, and you are signed in: `/account` lists the orders, each order has its page, and `/account/addresses` shows the addresses. `/account/logout` signs out. To skip the form and see every page signed in:
+Open `/account/login`, enter the customer's email and any password, and you are signed in: `/account` lists the orders, each order has its page, and `/account/addresses` shows the addresses. `/account/logout` signs out. `/__opensale/customers` lists the store's customers to sign in as with one click, or as nobody. To skip the form and see every page signed in:
 
 ```sh
 npx opensale dev ./my-theme --customer robin@example.com
+npx opensale dev ./my-theme --customer default            # the store's first customer
 ```
 
-The forms that would change an account (addresses, registering, password recovery) go back to their page and save nothing. To give your own store customers and orders, see [store.md](store.md#customers). A theme with no `templates/customers/` files, as themes built for platform-run customer accounts are, shows the 404 page at these addresses, signed in or not.
+The forms that would change an account (addresses, registering, password recovery) go back to their page and save nothing. To give your own store customers and orders, see [store.md](store.md#customers). A theme with no `templates/customers/` files, as themes built for platform-run customer accounts are, shows the list of customers to pick from at those addresses. For browser tests that need a customer and a cart, see [testing.md](testing.md).
 
 ## Common flags
 
@@ -207,11 +208,12 @@ The forms that would change an account (addresses, registering, password recover
 | `--host <address>` | `dev` | Listen on another address. `--host 0.0.0.0` lets other devices on your network open the preview, for example a phone. |
 | `--no-live-reload` | `dev` | Stop refreshing the browser when files change. |
 | `--frame-ancestors <sources>` | `dev` | Let another page show the preview in a frame, such as an editor's webview. |
-| `--customer <email>` | `dev` | Show every page signed in as this sample customer. |
+| `--customer <email>` | `dev` | Sign every browser in as this sample customer. `default` is the store's first, `none` no one. |
 | `--json` | `check` | Print findings as JSON. |
 | `--out <dir>` | `import` | Required. The folder to write `store.json` into. |
 | `--currency <code>`, `--name <text>` | `import` | The shop's currency and name. The defaults are `USD` and `My Store`. |
-| `--force` | `import`, `demo` | Replace an existing `store.json`. |
+| `--force` | `import`, `demo`, `init` | Replace an existing `store.json`. |
+| `--store <dir>` | `validate` | The store to check. The default is `./store`. |
 | `--out <dir>`, `--products <n>`, `--collections <n>`, `--seed <text>`, `--currency <code>` | `demo` | Where to write the generated store, how big, and which one. |
 
 `npx opensale --help` prints them all. [cli.md](cli.md) has the full reference.
@@ -221,7 +223,7 @@ The forms that would change an account (addresses, registering, password recover
 | What | Where |
 |---|---|
 | Your theme | Wherever you keep it. `dev` and `check` only read it. |
-| Your store | The folder you pass to `--store`, or `./store`. `import` writes `store.json` there and nothing else; `demo` writes `store.json` and pictures in `files/`. `dev` only reads it. |
+| Your store | The folder you pass to `--store`, or `./store`, or `store/` inside the theme. `import` writes `store.json` there and nothing else; `demo` writes `store.json` and pictures in `files/`; `init` writes both into the theme's `store/`. `dev` and `validate` only read it. |
 | The sample store and bundled themes | Inside the installed package, under `examples/`. |
 | Resized pictures | `opensale-images` in your system's temporary folder, reused between runs and capped at 512 MB (`OPENSALE_IMAGE_CACHE_MB` changes the cap). Safe to delete. |
 | Carts | In memory while the server runs. They are gone when it stops. |

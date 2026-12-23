@@ -167,5 +167,7 @@ await runCommand(process.argv.slice(2), myHelpText)
 
 - The engine keeps no orders, payments or accounts. Routes for them belong in `handle`.
 - The sample customers in `store.json` are for previewing account pages in `opensale dev`, which turns them on with `sampleCustomers`. A server started with an `extension` ignores that option: `/account/login` takes no posts, no sample-customer cookie is read or written, and `RendererOptions.customers` stays whatever the host passes. A host's visitors are signed in only by its own `customerId` hook.
+- The preview helpers of `opensale dev` are off: an account page with no template is the 404 page rather than a list of sample customers, a missing `/files/` picture is a 404 rather than a placeholder, and `/__opensale/customers`, `/__opensale/login` and `/__opensale/session` are not answered.
+- The `app` option, which `opensale dev --app` sets to serve an Admin API, installs, webhooks, the app's Functions and a local checkout for developing an app ([apps.md](apps.md)), is ignored with an `extension`: `/admin/…` and `/checkout` are answered as they are without it.
 - `POST /password` on the engine lets anyone in and `/checkout` shows a placeholder: a host that has a password or a checkout answers those paths in `handle`, which runs first.
 - Hooks are called for every request, several of them before `prepare`. They should be cheap and must not throw for an unknown request.

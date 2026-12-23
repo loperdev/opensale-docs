@@ -29,6 +29,11 @@ No account, no network and no build step. `./my-theme` is any folder in the comm
 - **Theme check.** `opensale check` lists what the engine cannot run, file by file, with one line on what to do. `--json` gives the same for editors and CI.
 - **Image resizing.** `image_url` and the other image filters get real resized pictures, in WebP or AVIF where the browser takes them.
 - **The endpoints theme scripts call.** Cart, product JSON, predictive search, recommendations and section rendering all answer.
+- **Finished-looking previews.** A picture the store data names but does not have shows as a placeholder of the right size, and `/__opensale/customers` signs you in as any sample customer in one click. `opensale init` writes an editable sample store into your theme; `opensale validate` explains mistakes in `store.json`, with "did you mean" hints.
+- **Ready for the strict Liquid parser.** `opensale check` also lists what a strict Liquid parser refuses, and `check --fix` rewrites what it can without changing the page. `--format github` annotates pull requests.
+- **Profiling.** `opensale profile /collections/all` times every section, block and snippet of a page.
+- **End-to-end tests.** `PUT /__opensale/session` puts a browser in the state a test needs (a customer, a cart) in one request; each browser keeps its own.
+- **Apps.** `opensale dev --app ./my-app` serves a local GraphQL Admin API with installs and signed webhooks, runs the app's Functions on a local checkout, and shows its checkout UI extensions.
 
 ```sh
 npx opensale dev ./my-theme --store ./my-store    # your theme, your products
@@ -36,13 +41,18 @@ npx opensale check ./my-theme                     # what the engine cannot run
 npx opensale import products.csv --out ./my-store --currency GBP
 npx opensale demo --out ./demo-store --products 300 # a big generated store to test with
 npx opensale dev ./my-theme --customer robin@example.com   # every page signed in as the sample customer
+npx opensale check ./my-theme --fix               # rewrite what a strict Liquid parser refuses
+npx opensale profile / --theme ./my-theme         # where a page spends its time
+npx opensale dev ./my-theme --app ./my-app        # your app's Admin API, webhooks, Functions and checkout
 ```
 
 ## Compatibility
 
 OpenSale was tested against the 24 free themes from the largest Liquid theme store, plus a local copy of one of them. Every template of all 25 rendered: 627 pages and 4,758 renders with 0 Liquid errors. Every theme passed all 10 content checks, which ask whether a page shows what it is for (the product page shows the product with a form that buys it, the collection page lists its products, no page prints Liquid as text, and so on).
 
-What is not there: checkout, customer accounts with a real customer system behind them (sample customers are for previewing), and apps. Some theme features rely on these. [docs/compatibility.md](docs/compatibility.md) has the method, the results and the known gaps. The raw results are in [compat/themes.md](compat/themes.md) and coverage of the theme format in [compat/COMPATIBILITY.md](compat/COMPATIBILITY.md).
+The Liquid language itself is measured two ways: 92.1% of the applicable cases of the public Liquid language test suite pass, and on 3,779 templates written for the purpose, 97.0% render the same as the open-source reference implementation ([details](docs/compatibility.md)).
+
+What is not there: real payments (the local checkout charges nothing) and customer accounts with a real customer system behind them (sample customers are for previewing). Some theme features rely on these. [docs/compatibility.md](docs/compatibility.md) has the method, the results and the known gaps. The raw results are in [compat/themes.md](compat/themes.md) and coverage of the theme format in [compat/COMPATIBILITY.md](compat/COMPATIBILITY.md).
 
 ## Documentation
 
@@ -54,6 +64,9 @@ What is not there: checkout, customer accounts with a real customer system behin
 - [The store folder](docs/store.md): the `store.json` format
 - [Languages, countries and currency](docs/localisation.md)
 - [Embedding the engine](docs/embedding.md): building another program on OpenSale
+- [Testing](docs/testing.md): end-to-end tests against the preview, with a Playwright example
+- [Strict Liquid](docs/strict-liquid.md): what a strict parser refuses and what `check --fix` rewrites
+- [Apps](docs/apps.md): the local Admin API, installs, webhooks, Functions and checkout UI extensions
 
 The [VS Code extension](https://marketplace.visualstudio.com/items?itemName=opensale.opensale) previews the theme beside your code and shows theme problems in the Problems panel: search for "OpenSale" in VS Code's Extensions view.
 

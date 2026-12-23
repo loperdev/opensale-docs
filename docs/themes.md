@@ -33,9 +33,9 @@ Carts are per browser and held in memory while the server runs. `/discount/<code
 
 ### Customer account pages
 
-`/account/login`, `/account/recover`, `/account/register`, `/account/reset/<id>/<token>` and `/account/activate/<id>/<token>` render the theme's `customers/login`, `customers/register`, `customers/reset_password` and `customers/activate_account` templates. With no signed-in customer, `/account` and `/account/addresses` show the sign-in template. A theme without those templates gets the 404 page there, which is what themes built for platform-run customer accounts expect. Forms render, but there is no customer system behind them.
+`/account/login`, `/account/recover`, `/account/register`, `/account/reset/<id>/<token>` and `/account/activate/<id>/<token>` render the theme's `customers/login`, `customers/register`, `customers/reset_password` and `customers/activate_account` templates. With no signed-in customer, `/account` and `/account/addresses` show the sign-in template. In `opensale dev`, an account page the theme has no template for, as in themes built for platform-run customer accounts, shows a list of the store's sample customers to sign in as instead ([cli.md](cli.md#previewing-account-pages)); a program that embeds the engine gets the 404 page there. Forms render, but there is no customer system behind them.
 
-To see the signed-in pages, give the store sample `customers` ([store.md](store.md#customers)); the bundled sample store and `opensale demo` both have one. `opensale dev` then lets a sample customer sign in at `/account/login` with any password, or shows every page signed in as one with `--customer <email>` ([cli.md](cli.md#dev)). `/account` renders `customers/account`, `/account/orders/<id>` (or the order number, as `/account/orders/1002`) renders `customers/order`, and `/account/addresses` renders `customers/addresses`, with `customer`, `order`, `line_item`, `address` and `fulfillment` filled from the store. Address, register and recover forms go back to where they came from and change nothing; `/account/logout` signs out.
+To see the signed-in pages, give the store sample `customers` ([store.md](store.md#customers)); the bundled sample store and `opensale demo` both have one. `opensale dev` then lets a sample customer sign in at `/account/login` with any password or by picking one at `/__opensale/customers`, or signs every browser in as one with `--customer <email>` ([cli.md](cli.md#dev)). Tests set the customer and the cart in one request ([testing.md](testing.md)). `/account` renders `customers/account`, `/account/orders/<id>` (or the order number, as `/account/orders/1002`) renders `customers/order`, and `/account/addresses` renders `customers/addresses`, with `customer`, `order`, `line_item`, `address` and `fulfillment` filled from the store. Address, register and recover forms go back to where they came from and change nothing; `/account/logout` signs out.
 
 What the sample data approximates:
 
@@ -149,7 +149,7 @@ An entry's fields behave like metafields: `entry.<field>` prints the value, `ent
 - **Left as they are:** SVG (never drawn as pixels, whatever its file name says), moving GIF and WebP, files over 25 MB or 50 million pixels, and anything that is not a JPEG, PNG, GIF, WebP or AVIF. A file at another site (`files_fallback`, or an absolute address in the catalogue) is not fetched: its address is written as before and whatever serves it decides.
 - **`image.width`, `image.height` and `image.aspect_ratio` are the picture's real size**, read from the start of the file, so the `width` and `height` that `image_tag` writes keep the page from jumping while pictures load. A size written in the catalogue wins. A file whose size cannot be read is taken as 1000 by 1000.
 
-An address without any of these parameters gets the file exactly as it was uploaded.
+An address without any of these parameters gets the file exactly as it was uploaded. In `opensale dev`, a picture the store does not have is answered with a placeholder of the size asked for, marked `x-opensale-placeholder: 1` ([cli.md](cli.md#pictures-the-store-does-not-have)).
 
 Resizing uses the optional `sharp` package. When it is not installed, or `OPENSALE_IMAGES=off` is set, every picture is sent at its original size. `OPENSALE_IMAGE_CACHE_MB` (default 512) caps the folder of made pictures; `OPENSALE_IMAGE_WORKERS` sets how many are made at once.
 
@@ -175,6 +175,7 @@ It parses every Liquid file in `layout`, `templates`, `sections`, `snippets` and
 | `object` | A top-level object the theme reads that the engine does not provide, such as `checkout` or `app`. It reads as empty on the page. |
 | `app-block` | A block in a JSON template or section group whose type is an app block (`shopify://apps/<app>/blocks/<block>/…`), with the app and block names. Switched-off blocks are left out. |
 | `app-embed` | An app embed switched on in `config/settings_data.json`, with the app and block names. |
+| `strict` | A tag or output a strict Liquid parser refuses, though it runs here. `--fix` rewrites those with one certain meaning. See [strict-liquid.md](strict-liquid.md). |
 
 A theme with problems looks like this, and the command exits with status 1:
 
@@ -192,7 +193,7 @@ snippets/card.liquid
 3 files checked, 3 issues
 ```
 
-`checkTheme(dir)` from the package returns the same findings with `kind` and `fix`.
+`checkTheme(dir)` from the package returns the same findings with `kind` and `fix`, without the `strict` ones unless it is called as `checkTheme(dir, { strict: true })`.
 
 A theme can switch the `object` and `translation` checks off where it means what it wrote. The comments many themes already carry are honoured: `{% # theme-check-disable UndefinedObject %}` (or `TranslationKeyExists`) until the matching `theme-check-enable` or the end of the file, and `theme-check-disable-next-line` for one line. Without a name the comment covers both. The page is not changed by them: the object still reads as empty, and the text is still missing.
 
